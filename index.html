@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War Room: Comms & Tactics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-200 min-h-screen p-4 flex flex-col items-center">
+
+    <div class="max-w-4xl w-full mx-auto p-6 bg-gray-900 rounded-xl shadow-2xl mt-8 border border-gray-700">
+        <!-- Header Section -->
+        <div class="mb-8 text-center">
+            <h1 class="text-4xl font-extrabold text-red-500 tracking-wide">WAR ROOM: COMMS & TACTICS</h1>
+            <p class="mt-2 text-lg text-gray-400 font-semibold uppercase">NÍVEL 3: AUSÊNCIA E PROTOCOLO</p>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="space-y-8">
+            <!-- 1. Situation in Portuguese -->
+            <div class="bg-gray-800 border-l-4 border-red-500 rounded-lg p-6">
+                <h2 class="text-xl font-bold text-red-400 uppercase tracking-wide">SITUAÇÃO DE ALTO RISCO</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="scenario-pt">
+                    <!-- Placeholder for Portuguese scenario -->
+                </p>
+            </div>
+
+            <!-- 2. Situation in English -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-yellow-500">
+                <h2 class="text-xl font-bold text-yellow-400 uppercase tracking-wide">INTEL TÁTICO</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="scenario-en">
+                    <!-- Placeholder for English scenario -->
+                </p>
+            </div>
+
+            <!-- 3. The Expression -->
+            <div class="text-center my-8">
+                <h2 class="text-2xl font-bold text-gray-100 uppercase tracking-wide">ARSENAL LINGUÍSTICO</h2>
+                <div class="mt-4 flex flex-col items-center">
+                    <p class="text-4xl sm:text-5xl md:text-6xl font-black text-green-500" id="expression">
+                        <!-- Placeholder for the main English expression -->
+                    </p>
+                    <button id="playAudioBtn" class="mt-4 p-3 bg-red-500 text-white rounded-full shadow-lg hover:bg-red-600 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.617a2.25 2.25 0 0 1 0 3.864 2.25 2.25 0 0 1-.778 3.018c-.352.17-.678.3-.974.394m2.094-7.276a6.75 6.75 0 0 1 0 10.982m1.066-13.44a9.75 9.75 0 0 1 0 15.688c-1.42 1.48-3.085 2.584-4.881 3.255m.75-2.003h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Z" />
+                        </svg>
+                    </button>
+                    <audio id="audioPlayer"></audio>
+                </div>
+            </div>
+
+            <!-- New ARSENAL LINGUÍSTICO section for I'M ON LEAVE -->
+            <div class="text-center my-8">
+                <h2 class="text-2xl font-bold text-gray-100 uppercase tracking-wide">ARSENAL LINGUÍSTICO</h2>
+                <div class="mt-4 flex flex-col items-center">
+                    <p class="text-4xl sm:text-5xl md:text-6xl font-black text-green-500" id="expression-on-leave">
+                        <!-- Placeholder for the 'on leave' expression -->
+                    </p>
+                    <button id="playAudioOnLeaveBtn" class="mt-4 p-3 bg-red-500 text-white rounded-full shadow-lg hover:bg-red-600 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.617a2.25 2.25 0 0 1 0 3.864 2.25 2.25 0 0 1-.778 3.018c-.352.17-.678.3-.974.394m2.094-7.276a6.75 6.75 0 0 1 0 10.982m1.066-13.44a9.75 9.75 0 0 1 0 15.688c-1.42 1.48-3.085 2.584-4.881 3.255m.75-2.003h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Zm0-3.75h.008v.008h-.008v-.008Z" />
+                        </svg>
+                    </button>
+                    <audio id="audioPlayerOnLeave"></audio>
+                </div>
+            </div>
+            
+            <!-- New Section for "I'm away from the office" -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-cyan-500">
+                <h2 class="text-xl font-bold text-cyan-400 uppercase tracking-wide">NUANÇA LINGUÍSTICA</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="away-from-office-pt">
+                    <!-- Placeholder for the "away from the office" phrase -->
+                </p>
+            </div>
+            
+            <!-- English elaboration for "away from the office" -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-cyan-500">
+                <h2 class="text-xl font-bold text-cyan-400 uppercase tracking-wide">ELABORAÇÃO TÁTICA EM INGLÊS</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="away-from-office-en">
+                    <!-- Placeholder for English elaboration -->
+                </p>
+            </div>
+
+            <!-- New CEO Briefing Section -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-purple-500">
+                <h2 class="text-xl font-bold text-purple-400 uppercase tracking-wide">CEO BRIEFING</h2>
+                <p class="mt-2 text-gray-300 italic" id="ceo-quote">
+                    <!-- Placeholder for the CEO quote -->
+                </p>
+            </div>
+
+            <!-- 4. Brazilian Equivalent -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-gray-600">
+                <h2 class="text-xl font-bold text-gray-400 uppercase tracking-wide">ANÁLISE DO CAMPO</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="brazilian-equivalent">
+                    <!-- Placeholder for Brazilian equivalent content -->
+                </p>
+            </div>
+
+            <!-- 5. Grammar & Comparison -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-gray-600">
+                <h2 class="text-xl font-bold text-gray-400 uppercase tracking-wide">ANÁLISE ESTRUTURAL</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="grammar-comparison">
+                    <!-- Placeholder for grammar content -->
+                </p>
+            </div>
+
+            <!-- 6. Other Situations -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-gray-600">
+                <h2 class="text-xl font-bold text-gray-400 uppercase tracking-wide">ALVOS MÚLTIPLOS</h2>
+                <ul class="mt-2 text-gray-300 leading-relaxed list-disc list-inside space-y-2" id="other-situations">
+                    <!-- Placeholder for other situations -->
+                </ul>
+            </div>
+
+            <!-- 7. Memory Association -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-gray-600">
+                <h2 class="text-xl font-bold text-gray-400 uppercase tracking-wide">CODIFICAÇÃO PARA MEMÓRIA INSTANTÂNEA</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="memory-association">
+                    <!-- Placeholder for memory association content -->
+                </p>
+            </div>
+
+            <!-- English Explanation Section -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-blue-500">
+                <h2 class="text-xl font-bold text-blue-400 uppercase tracking-wide">TACTICAL DEBRIEF</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="tactical-debrief">
+                    <!-- Placeholder for tactical debrief content -->
+                </p>
+            </div>
+            
+            <!-- 8. Portuguese Alternatives -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-red-500">
+                <h2 class="text-xl font-bold text-red-400 uppercase tracking-wide">ALTERNATIVAS PARA COMUNICAÇÃO</h2>
+                <ul class="mt-2 text-gray-300 leading-relaxed list-disc list-inside space-y-2" id="portuguese-alternatives">
+                    <!-- Placeholder for Portuguese alternatives -->
+                </ul>
+            </div>
+
+            <!-- New Section: Be On Leave -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-teal-500">
+                <h2 class="text-xl font-bold text-teal-400 uppercase tracking-wide">TERMINOLOGIA PROFISSIONAL: BE ON LEAVE</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="be-on-leave-explanation">
+                    <!-- Placeholder for be on leave content -->
+                </p>
+            </div>
+
+            <!-- New Section: Types of Leave -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-orange-500">
+                <h2 class="text-xl font-bold text-orange-400 uppercase tracking-wide">TIPOS DE LICENÇA PROFISSIONAL (LEAVES)</h2>
+                <ul class="mt-2 text-gray-300 leading-relaxed list-disc list-inside space-y-2" id="types-of-leave">
+                    <!-- Placeholder for types of leave -->
+                </ul>
+            </div>
+
+            <!-- New Section: Vacation -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-indigo-500">
+                <h2 class="text-xl font-bold text-indigo-400 uppercase tracking-wide">WHAT IS VACATION?</h2>
+                <p class="mt-2 text-gray-300 leading-relaxed" id="vacation-explanation">
+                    <!-- Placeholder for vacation explanation -->
+                </p>
+            </div>
+
+            <!-- 9. Chunk of Words -->
+            <div class="bg-gray-800 rounded-lg p-6 text-center border-l-4 border-red-500">
+                <h2 class="text-xl font-bold text-red-400 uppercase tracking-wide">MUNIÇÃO ESSENCIAL</h2>
+                <div class="mt-4 flex flex-wrap justify-center gap-4" id="word-chunks">
+                    <!-- Placeholder for word chunks -->
+                </div>
+            </div>
+
+            <!-- New Positive Response Section -->
+            <div class="bg-gray-800 rounded-lg p-6 text-center border-l-4 border-green-500">
+                <h2 class="text-xl font-bold text-green-400 uppercase tracking-wide">RESPOSTA IMEDIATA</h2>
+                <div class="mt-4 flex flex-wrap justify-center gap-4">
+                    <span class="bg-green-900 text-green-200 text-lg font-bold px-4 py-2 rounded-full border border-green-500" id="positive-response"></span>
+                </div>
+            </div>
+
+            <!-- Advanced Chunk of Words -->
+            <div class="bg-gray-800 rounded-lg p-6 text-center border-l-4 border-yellow-500">
+                <h2 class="text-xl font-bold text-yellow-400 uppercase tracking-wide">MUNIÇÃO AVANÇADA</h2>
+                <div class="mt-4 flex flex-wrap justify-center gap-4">
+                    <span class="bg-yellow-900 text-yellow-200 text-lg font-bold px-4 py-2 rounded-full border border-yellow-500" id="advanced-expression"></span>
+                </div>
+            </div>
+            
+            <!-- New Professional OOO Message Section -->
+            <div class="bg-gray-800 rounded-lg p-6 border-l-4 border-purple-500">
+                <h2 class="text-xl font-bold text-purple-400 uppercase tracking-wide">PROTOCOLO DE RESPOSTA OOO</h2>
+                <div class="mt-4 bg-gray-900 p-4 rounded-lg border border-gray-700">
+                    <p class="text-gray-300 leading-relaxed italic" id="ooo-message">
+                        <!-- Placeholder for the OOO message -->
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- 10. Exercise -->
+            <div class="bg-gray-900 rounded-lg p-6 border-2 border-dashed border-red-500">
+                <h2 class="text-xl font-bold text-red-400 uppercase tracking-wide">SIMULAÇÃO DE COMBATE</h2>
+                <p class="mt-2 text-gray-300" id="exercise-situation">
+                    <!-- Placeholder for the exercise situation -->
+                </p>
+                <div class="mt-4">
+                    <p class="text-gray-300 mb-2 font-medium" id="exercise-task">
+                        <!-- Placeholder for exercise task -->
+                    </p>
+                    <textarea id="userAnswer" rows="4" class="w-full p-3 rounded-lg border-2 border-gray-700 bg-gray-800 text-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors"></textarea>
+                    <button id="checkAnswerBtn" class="mt-4 w-full sm:w-auto px-6 py-3 bg-red-600 text-white rounded-lg font-bold uppercase hover:bg-red-700 transition-colors">
+                        EXECUTAR ORDEM
+                    </button>
+                    <div id="answerFeedback" class="mt-4 text-green-500 font-bold uppercase hidden">
+                        <!-- Placeholder for feedback -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const exerciseData = {
+                situation: "Você precisa comunicar à sua equipe e clientes que estará ausente, garantindo que o trabalho continue sem interrupções.",
+                task: "Qual frase você usaria em um e-mail profissional para avisar sua ausência?",
+                correctAnswer: "I'm out of office",
+                expression: "I'M OUT OF OFFICE",
+                expressionOnLeave: "I'M ON LEAVE",
+                advancedExpression: "I'm out of the office and will have limited access to email and phone.",
+                positiveResponse: "Have fun! / Have a great time",
+                audioUrl: "https://example.com/audio.mp3",
+                chunks: ["I'M OUT OF OFFICE"],
+                awayFromTheOfficePT: "I'M AWAY FROM THE OFFICE. Significa que você está fora por um período curto, como almoço ou uma reunião. Note o uso de 'away' e 'the'.",
+                awayFromTheOfficeEN: "In English, **'I'm away from the office'** is used for **temporary absences**, often for things like going to a doctor's appointment, a client meeting off-site, or simply stepping out for lunch. It implies you'll be back soon, usually the same day. This is different from **'I'm out of office'**, which signals a longer-term absence, like vacation or sick leave, where you are not expected to be working at all.",
+                ceoQuote: "Absence is a strategic decision. Protocol ensures the machine keeps running without you.<br>OOO is a common acronym we use in emails.",
+                oooMessage: "Thank you for your email. I am currently out of the office on annual leave and will have limited access to my email. I will respond to your message as soon as possible upon my return on [Date of Return].<br><br>For urgent matters, please contact [Colleague's Name] at [Colleague's Email].<br><br>Best regards,<br>[Your Name]",
+                scenarios: {
+                    pt: "Você está preparando um e-mail de aviso para sua equipe e clientes antes de sair de férias. É fundamental usar uma linguagem formal e clara para gerenciar expectativas e direcionar o contato para outras pessoas.",
+                    en: "You are preparing an out-of-office email for your team and clients before going on vacation. It is essential to use formal and clear language to manage expectations and direct contacts to others."
+                },
+                brazilianEquivalent: "A tradução direta para 'estou de férias' em um contexto profissional é 'I'm on vacation'. No entanto, no ambiente corporativo, a forma mais adequada e protocolar é **'I'm out of office'** (ou OOO). Essa frase é um **padrão universal** que comunica sua ausência e sugere um plano de cobertura.",
+                grammar: "A construção 'I'm out of office' é direta e formal. O uso de 'out of office' como uma frase nominal ('out-of-office message') é extremamente comum. Ela é mais profissional do que 'on vacation' porque foca no status de trabalho (indisponível) em vez do seu lazer.",
+                otherSituations: [
+                    "No título de um e-mail automático de resposta (auto-reply).",
+                    "Em uma conversa com um colega, para avisar que estará ausente por uns dias.",
+                    "Para informar um cliente sobre sua ausência, direcionando-o a outro contato."
+                ],
+                memoryAssociation: "Pense na frase como um **'status de trabalho'**. O **OOO** (Out Of Office) é um acrônimo que você verá e usará constantemente. É a sigla do seu **protocolo de ausência**.",
+                tacticalDebrief: "Communicating your absence professionally is a **critical business protocol**. It's not just about saying you're gone; it's about **maintaining operational continuity**. Using 'Out of Office' shows that you are managing expectations and ensuring that business needs are still met, even when you are not physically present.",
+                portugueseAlternatives: [
+                    "Estarei ausente.",
+                    "Não estarei disponível.",
+                    "Estarei de férias.",
+                    "Estou em recesso."
+                ],
+                beOnLeaveExplanation: "'To be on leave' é uma forma mais abrangente e formal de se referir a uma ausência do trabalho, independentemente do motivo. Enquanto 'out of office' se refere especificamente à sua indisponibilidade no escritório, 'on leave' pode ser usada para cobrir férias, licenças médicas, licenças sabáticas, etc. É a terminologia usada em documentos de RH e comunicações oficiais. Por exemplo, 'She is currently **on leave** for personal reasons.'",
+                typesOfLeave: [
+                    "**Annual Leave / Vacation Leave**: Férias anuais, tempo de folga remunerado.",
+                    "**Sick Leave**: Licença médica devido a doença, geralmente comprovada por atestado.",
+                    "**Maternity / Paternity Leave**: Licença-maternidade e licença-paternidade.",
+                    "**Bereavement Leave**: Licença por luto, concedida após a morte de um familiar.",
+                    "**Sabbatical Leave**: Licença sabática, geralmente um período prolongado de ausência para estudo ou projeto pessoal, mantendo a afiliação com a empresa.",
+                    "**Personal Leave**: Licença pessoal, para assuntos particulares que não se enquadram em outras categorias."
+                ],
+                vacationExplanation: "Vacation is when you go away, usually to another country, for leisure."
+            };
+
+            const fillPlaceholders = () => {
+                document.getElementById('scenario-pt').innerText = exerciseData.scenarios.pt;
+                document.getElementById('scenario-en').innerText = exerciseData.scenarios.en;
+                document.getElementById('expression').innerText = exerciseData.expression;
+                document.getElementById('expression-on-leave').innerText = exerciseData.expressionOnLeave;
+                document.getElementById('brazilian-equivalent').innerText = exerciseData.brazilianEquivalent;
+                document.getElementById('grammar-comparison').innerText = exerciseData.grammar;
+                document.getElementById('memory-association').innerText = exerciseData.memoryAssociation;
+                document.getElementById('exercise-situation').innerText = exerciseData.situation;
+                document.getElementById('exercise-task').innerText = exerciseData.task;
+                document.getElementById('ceo-quote').innerHTML = exerciseData.ceoQuote;
+                document.getElementById('tactical-debrief').innerText = exerciseData.tacticalDebrief;
+                document.getElementById('advanced-expression').innerText = exerciseData.advancedExpression;
+                document.getElementById('positive-response').innerText = exerciseData.positiveResponse;
+                document.getElementById('be-on-leave-explanation').innerText = exerciseData.beOnLeaveExplanation;
+                document.getElementById('vacation-explanation').innerText = exerciseData.vacationExplanation;
+                document.getElementById('ooo-message').innerHTML = exerciseData.oooMessage;
+                document.getElementById('away-from-office-pt').innerHTML = exerciseData.awayFromTheOfficePT.replace('away from the office', '<strong><span class="text-white">away from the office</span></strong>');
+                document.getElementById('away-from-office-en').innerHTML = exerciseData.awayFromTheOfficeEN.replace('away from the office', '<strong><span class="text-white">away from the office</span></strong>').replace('temporary absences', '<strong><span class="text-white">temporary absences</span></strong>').replace('Out of Office', '<strong><span class="text-white">Out of Office</span></strong>');
+
+                
+                const otherSituationsList = document.getElementById('other-situations');
+                otherSituationsList.innerHTML = ''; // Clear previous content
+                exerciseData.otherSituations.forEach(sit => {
+                    const li = document.createElement('li');
+                    li.innerText = sit;
+                    otherSituationsList.appendChild(li);
+                });
+
+                const wordChunksDiv = document.getElementById('word-chunks');
+                wordChunksDiv.innerHTML = ''; // Clear previous content
+                exerciseData.chunks.forEach(chunk => {
+                    const span = document.createElement('span');
+                    span.className = 'bg-red-900 text-red-200 text-lg font-bold px-4 py-2 rounded-full border border-red-500';
+                    span.innerText = chunk;
+                    wordChunksDiv.appendChild(span);
+                });
+
+                const portugueseAlternativesList = document.getElementById('portuguese-alternatives');
+                portugueseAlternativesList.innerHTML = ''; // Clear previous content
+                exerciseData.portugueseAlternatives.forEach(alt => {
+                    const li = document.createElement('li');
+                    li.innerText = alt;
+                    portugueseAlternativesList.appendChild(li);
+                });
+
+                const typesOfLeaveList = document.getElementById('types-of-leave');
+                typesOfLeaveList.innerHTML = ''; // Clear previous content
+                exerciseData.typesOfLeave.forEach(type => {
+                    const li = document.createElement('li');
+                    li.innerHTML = type; // Use innerHTML to render bold text
+                    typesOfLeaveList.appendChild(li);
+                });
+            };
+
+            const base64ToArrayBuffer = (base64) => {
+                const binary_string = window.atob(base64);
+                const len = binary_string.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binary_string.charCodeAt(i);
+                }
+                return bytes.buffer;
+            };
+
+            const pcmToWav = (pcmData, sampleRate) => {
+                const dataLength = pcmData.length * 2;
+                const buffer = new ArrayBuffer(44 + dataLength);
+                const view = new DataView(buffer);
+                let offset = 0;
+
+                const writeString = (str) => {
+                    for (let i = 0; i < str.length; i++) {
+                        view.setUint8(offset + i, str.charCodeAt(i));
+                    }
+                };
+
+                writeString('RIFF'); offset += 4;
+                view.setUint32(offset, 36 + dataLength, true); offset += 4;
+                writeString('WAVE'); offset += 4;
+                writeString('fmt '); offset += 4;
+                view.setUint32(offset, 16, true); offset += 4;
+                view.setUint16(offset, 1, true); offset += 2; // Audio format (PCM)
+                view.setUint16(offset, 1, true); offset += 2; // Number of channels
+                view.setUint32(offset, sampleRate, true); offset += 4;
+                view.setUint32(offset, sampleRate * 2, true); offset += 4; // Byte rate
+                view.setUint16(offset, 2, true); offset += 2; // Block align
+                view.setUint16(offset, 16, true); offset += 2; // Bits per sample
+                writeString('data'); offset += 4;
+                view.setUint32(offset, dataLength, true); offset += 4;
+
+                for (let i = 0; i < pcmData.length; i++) {
+                    view.setInt16(offset, pcmData[i], true);
+                    offset += 2;
+                }
+
+                return new Blob([view], { type: 'audio/wav' });
+            };
+
+            const setupAudioPlayer = (buttonId, audioId, expressionText) => {
+                const playAudioBtn = document.getElementById(buttonId);
+                const audioPlayer = document.getElementById(audioId);
+
+                const getAudioAndPlay = async () => {
+                    try {
+                        const payload = {
+                            contents: [{ parts: [{ text: expressionText }] }],
+                            generationConfig: {
+                                responseModalities: ["AUDIO"],
+                                speechConfig: {
+                                    voiceConfig: {
+                                        prebuiltVoiceConfig: { voiceName: "Kore" }
+                                    }
+                                }
+                            },
+                            model: "gemini-2.5-flash-preview-tts"
+                        };
+                        const apiKey = "";
+                        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const result = await response.json();
+                        const part = result?.candidates?.[0]?.content?.parts?.[0];
+                        const audioData = part?.inlineData?.data;
+                        const mimeType = part?.inlineData?.mimeType;
+
+                        if (audioData && mimeType && mimeType.startsWith("audio/L16")) {
+                            const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                            const pcmData = base64ToArrayBuffer(audioData);
+                            const pcm16 = new Int16Array(pcmData);
+                            const wavBlob = pcmToWav(pcm16, sampleRate);
+                            const audioUrl = URL.createObjectURL(wavBlob);
+                            audioPlayer.src = audioUrl;
+                            audioPlayer.play();
+                        } else {
+                            console.error('Failed to get valid audio data from the API response.');
+                        }
+                    } catch (error) {
+                        console.error('Error fetching or playing audio:', error);
+                    }
+                };
+                playAudioBtn.addEventListener('click', getAudioAndPlay);
+            };
+
+            const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+            const userAnswer = document.getElementById('userAnswer');
+            const answerFeedback = document.getElementById('answerFeedback');
+
+            checkAnswerBtn.addEventListener('click', () => {
+                const trimmedAnswer = userAnswer.value.trim().toLowerCase();
+                const trimmedCorrect = exerciseData.correctAnswer.trim().toLowerCase();
+                
+                if (trimmedAnswer === trimmedCorrect) {
+                    answerFeedback.innerHTML = "<strong>MISSÃO CUMPRIDA!</strong> A resposta correta é: <strong>" + exerciseData.expression + "</strong>";
+                    answerFeedback.classList.remove('text-red-600');
+                    answerFeedback.classList.add('text-green-500');
+                } else {
+                    answerFeedback.innerHTML = "<strong>RESPOSTA INCORRETA.</strong> A resposta padrão é: <strong>" + exerciseData.expression + "</strong>. Tente novamente!";
+                    answerFeedback.classList.remove('text-green-500');
+                    answerFeedback.classList.add('text-red-600');
+                }
+                answerFeedback.classList.remove('hidden');
+            });
+
+            fillPlaceholders();
+            setupAudioPlayer('playAudioBtn', 'audioPlayer', exerciseData.expression);
+            setupAudioPlayer('playAudioOnLeaveBtn', 'audioPlayerOnLeave', exerciseData.expressionOnLeave);
+        });
+    </script>
+</body>
+</html>
